@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <title>🐶 妙麗歲數計算機</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      padding: 40px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .box label {
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f3f3f3;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #333;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    .ref {
+      margin-top: 30px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🐶 妙麗歲數計算機</h1>
+
+  <div class="box">
+    <label for="birthday">狗狗的出生日期：</label><br>
+    <input type="date" id="birthday" value="2023-02-28">
+
+    <button onclick="calc()">開始計算</button>
+
+    <div class="result" id="output">
+      妙麗現在大約 ___ 歲狗年齡。<br>
+      換算成人類年齡大約是 ___ 歲。
+    </div>
+  </div>
+
+  <div class="ref">
+    <p>參考資料來源：</p>
+    <ul>
+      <li>
+        <a href="https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/?utm_source=chatgpt.com"
+          target="_blank">
+          American Kennel Club：How to Calculate Dog Years to Human Years
+        </a>
+      </li>
+      <li>
+        <a href="https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/calculating-your-dogs-age?utm_source=chatgpt.com"
+          target="_blank">
+          UC Davis：Calculating Your Dog’s Age
+        </a>
+      </li>
+      <li>
+        <a href="https://ebusiness.avma.org/files/productdownloads/SeniorPets_En.pdf?utm_source=chatgpt.com"
+          target="_blank">
+          AVMA：Senior Pets（PDF）
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+  <script>
+    function calc() {
+      const birthdayInput = document.getElementById("birthday").value;
+      if (!birthdayInput) return;
+
+      const today = new Date();
+      const birthday = new Date(birthdayInput);
+
+      // 計算實際天數差
+      const diffMS = today - birthday;
+      const diffDays = diffMS / (1000 * 60 * 60 * 24);
+      const dogYears = diffDays / 365;
+
+      // 套用 AVMA 換算規則
+      // 第 1 年 = 15 人歲
+      // 第 2 年 = +9 人歲
+      // 第 3 年以後，每年 +5 人歲
+      let humanYears = 0;
+
+      if (dogYears <= 1) {
+        humanYears = dogYears * 15;
+      } else if (dogYears <= 2) {
+        humanYears = 15 + (dogYears - 1) * 9;
+      } else {
+        humanYears = 15 + 9 + (dogYears - 2) * 5;
+      }
+
+      const output = document.getElementById("output");
+      output.innerHTML = `
+        妙麗現在大約 ${dogYears.toFixed(2)} 歲狗年齡。<br>
+        換算成人類年齡大約是 ${humanYears.toFixed(0)} 歲。
+      `;
+    }
+  </script>
+</body>
+
+</html>
